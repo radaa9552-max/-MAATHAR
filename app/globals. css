@@ -1,0 +1,42 @@
+
+@import "tailwindcss";
+
+:root {
+  --maroon: #541d2b;
+  --beige: #f7f0e7;
+  --cream: #ead9c8;
+  --text: #38201f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--beige);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--maroon);
+  color: white;
+}
