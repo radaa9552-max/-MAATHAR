@@ -1,0 +1,42 @@
+
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "مَعْثَر | نقتفي الأثر لنعيد المفقود",
+  description:
+    "منصة مَعْثَر للمفقودات والموجودات، نساعدك في العثور على ما فقدته.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>{children}</body>
+    </html>
+  );
+}
+
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "مَعْثَر | نقتفي الأثر لنعيد المفقود",
+  description:
+    "منصة مَعْثَر للمفقودات والموجودات، نساعدك في العثور على ما فقدته.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>{children}</body>
+    </html>
+  );
+}
