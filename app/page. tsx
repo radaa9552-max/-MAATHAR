@@ -1,0 +1,165 @@
+
+"use client";
+
+import { useState } from "react";
+
+export default function Home() {
+  const [tab, setTab] = useState("all");
+  const [search, setSearch] = useState("");
+
+  const reports = [
+    { name: "محفظة جلدية", type: "مفقود", place: "بغداد", icon: "👛" },
+    { name: "ساعة يد", type: "موجود", place: "البصرة", icon: "⌚" },
+    { name: "مفاتيح", type: "مفقود", place: "أربيل", icon: "🔑" },
+  ];
+
+  const filtered = reports.filter((item) =>
+    (tab === "all" || item.type === tab) &&
+    (item.name.includes(search) || item.place.includes(search))
+  );
+
+  return (
+    <main dir="rtl" style={{
+      minHeight: "100vh",
+      background: "#f7f0e7",
+      color: "#38201f",
+      fontFamily: "Arial, sans-serif"
+    }}>
+      <header style={{
+        background: "#541d2b",
+        color: "#fff",
+        padding: "22px 7%",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: 12
+      }}>
+        <h1 style={{ margin: 0, fontSize: 30 }}>مَعْثَر</h1>
+        <span>نقتفي الأثر لنعيد المفقود</span>
+      </header>
+
+      <section style={{
+        padding: "65px 7%",
+        textAlign: "center",
+        background: "#ead9c8"
+      }}>
+        <h2 style={{ fontSize: 38, color: "#541d2b" }}>
+          لكل مفقود حكاية... ولنبحث عن نهايتها
+        </h2>
+        <p style={{ fontSize: 18, lineHeight: 2 }}>
+          منصة تجمع المفقودات والموجودات في مكان واحد،
+          لتسهيل عودة الأشياء إلى أصحابها.
+        </p>
+        <a href="#reports" style={{
+          display: "inline-block",
+          background: "#541d2b",
+          color: "white",
+          padding: "14px 28px",
+          borderRadius: 10,
+          textDecoration: "none"
+        }}>
+          استكشف البلاغات
+        </a>
+      </section>
+
+      <section style={{ padding: "35px 7%" }}>
+        <h2 style={{ color: "#541d2b" }}>كيف تعمل مَعْثَر؟</h2>
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))",
+          gap: 16
+        }}>
+          {[
+            ["١", "أنشئ بلاغاً", "أضف وصف الشيء المفقود أو الموجود."],
+            ["٢", "ابحث واكتشف", "استعرض البلاغات حسب الاسم والمكان."],
+            ["٣", "استعد مفقودك", "تحقق من الملكية قبل استلام الغرض."]
+          ].map(([n, title, desc]) => (
+            <div key={n} style={{
+              background: "white",
+              padding: 22,
+              borderRadius: 14
+            }}>
+              <h2 style={{ color: "#9a5960" }}>{n}</h2>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="reports" style={{ padding: "25px 7%" }}>
+        <h2 style={{ color: "#541d2b" }}>البلاغات</h2>
+
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="ابحث عن غرض أو مدينة..."
+          style={{
+            width: "100%",
+            padding: 15,
+            border: "1px solid #d4b9a5",
+            borderRadius: 10,
+            fontSize: 16,
+            boxSizing: "border-box"
+          }}
+        />
+
+        <div style={{
+          display: "flex",
+          gap: 10,
+          flexWrap: "wrap",
+          margin: "18px 0"
+        }}>
+          {[
+            ["all", "الكل"],
+            ["مفقود", "مفقود"],
+            ["موجود", "موجود"]
+          ].map(([value, label]) => (
+            <button key={value} onClick={() => setTab(value)}
+              style={{
+                padding: "11px 20px",
+                borderRadius: 9,
+                border: "none",
+                background: tab === value ? "#541d2b" : "#e7d6c6",
+                color: tab === value ? "white" : "#38201f"
+              }}>
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))",
+          gap: 15
+        }}>
+          {filtered.map((item, i) => (
+            <article key={i} style={{
+              background: "white",
+              borderRadius: 13,
+              padding: 20
+            }}>
+              <div style={{ fontSize: 38 }}>{item.icon}</div>
+              <h3>{item.name}</h3>
+              <p>الحالة: {item.type}</p>
+              <p>الموقع: {item.place}</p>
+            </article>
+          ))}
+          {filtered.length === 0 && <p>لا توجد نتائج مطابقة.</p>}
+        </div>
+      </section>
+
+      <footer style={{
+        background: "#541d2b",
+        color: "white",
+        padding: 25,
+        textAlign: "center"
+      }}>
+        <h2>مَعْثَر</h2>
+        <p>نقتفي الأثر لنعيد المفقود</p>
+        <small>© 2026 مَعْثَر - جميع الحقوق محفوظة</small>
+      </footer>
+    </main>
+  );
+}
